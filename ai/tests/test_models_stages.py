@@ -7,9 +7,9 @@ from pathlib import Path
 import cv2
 import numpy as np
 import pytest
-
 from dentalai.common import read_json, write_json
-from dentalai.eval.choose_thresholds import average_precision, choose, match, pr_curve, run as run_thr
+from dentalai.eval.choose_thresholds import average_precision, choose, match, pr_curve
+from dentalai.eval.choose_thresholds import run as run_thr
 from dentalai.eval.eval_toothmap import compare_masks, evaluate
 from dentalai.findings.infer import CariesDetector
 from dentalai.findings.train import build_data_yaml

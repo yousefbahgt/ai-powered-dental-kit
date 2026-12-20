@@ -17,8 +17,9 @@ import argparse
 import json
 import re
 from collections import defaultdict
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 import cv2
 import numpy as np
@@ -231,7 +232,7 @@ def make_patient_splits(images: list[str], groups: list[str], cfg: dict[str, Any
     from sklearn.model_selection import GroupShuffleSplit
 
     if any(g is None for g in groups):
-        missing = [i for i, g in zip(images, groups) if g is None][:5]
+        missing = [i for i, g in zip(images, groups, strict=False) if g is None][:5]
         raise ValueError(f"{sum(g is None for g in groups)} images have no patient id, e.g. {missing}")
     seed = int(cfg.get("seed", 42))
     test_frac, val_frac = float(cfg.get("test", 0.15)), float(cfg.get("val", 0.15))
@@ -243,7 +244,7 @@ def make_patient_splits(images: list[str], groups: list[str], cfg: dict[str, Any
     tr_rel, va_rel = next(gss2.split(trval, groups=g[trval]))
     train, val = trval[tr_rel], trval[va_rel]
     splits = {"train": [images[i] for i in train], "val": [images[i] for i in val], "test": [images[i] for i in test]}
-    assert_no_patient_leak(splits, dict(zip(images, groups)))
+    assert_no_patient_leak(splits, dict(zip(images, groups, strict=False)))
     return splits
 
 
@@ -320,8 +321,8 @@ def main() -> None:
         else:
             df = pd.read_csv(args.groups_csv or args.phash_groups)
             col = "patient_id" if args.groups_csv else "group_id"
-            m = {**{Path(i).name: str(gid) for i, gid in zip(df.image, df[col])},
-                 **{str(i): str(gid) for i, gid in zip(df.image, df[col])}}
+            m = {**{Path(i).name: str(gid) for i, gid in zip(df.image, df[col], strict=False)},
+                 **{str(i): str(gid) for i, gid in zip(df.image, df[col], strict=False)}}
             groups = [m.get(i, m.get(Path(i).name)) for i in images]
         splits = make_patient_splits(images, groups, cfg)
         write_splits(splits, cfg.get("output_dir", "data/splits"))

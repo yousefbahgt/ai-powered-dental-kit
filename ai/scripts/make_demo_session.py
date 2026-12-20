@@ -10,7 +10,6 @@ import argparse
 from pathlib import Path
 
 import pandas as pd
-
 from dentalai.synth import write_demo_session
 
 

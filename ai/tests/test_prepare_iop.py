@@ -8,7 +8,6 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-
 from dentalai.toothmap.prepare_iop import prepare
 
 FDI_BY_VIEW = {"Center": [11, 21, 31, 41], "Left": [23, 24, 33, 34], "Right": [13, 14, 43, 44],

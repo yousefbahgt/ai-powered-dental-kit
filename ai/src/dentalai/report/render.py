@@ -119,7 +119,8 @@ def render_pdf(session_dir: Path, chart: dict[str, Any], cfg: dict[str, Any], ou
     from reportlab.lib.units import cm
     from reportlab.pdfbase import pdfmetrics
     from reportlab.pdfbase.ttfonts import TTFont
-    from reportlab.platypus import Image as RLImage, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+    from reportlab.platypus import Image as RLImage
+    from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
     font = "Helvetica"
     fp = cfg.get("font_path")

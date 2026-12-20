@@ -7,10 +7,9 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-
 from dentalai.common import load_config, write_json
-from dentalai.eval.eval_e2e import _metrics, evaluate
 from dentalai.eval.error_analysis import run as run_errors
+from dentalai.eval.eval_e2e import _metrics, evaluate
 from dentalai.pipeline import run_session
 from dentalai.synth import write_demo_session
 

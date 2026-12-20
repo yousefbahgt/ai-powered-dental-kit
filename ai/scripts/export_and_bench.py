@@ -21,7 +21,6 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
-
 from dentalai.common import df_to_markdown, load_config, write_json
 from dentalai.pipeline import run_session
 
@@ -52,9 +51,8 @@ def summarize_timings(timings: list[dict[str, float]]) -> pd.DataFrame:
 
 def export_and_check(fcfg: dict[str, Any], bcfg: dict[str, Any], out: Path) -> dict[str, Any]:
     """Export the YOLO model and compare val recall before and after."""
-    from ultralytics import YOLO
-
     from dentalai.findings.train import build_data_yaml
+    from ultralytics import YOLO
 
     weights = fcfg["infer"]["weights"]
     data_yaml = build_data_yaml(fcfg, out / "_data")

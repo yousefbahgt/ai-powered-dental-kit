@@ -63,7 +63,7 @@ def assign_finding(finding: dict[str, Any], toothmap: np.ndarray, cfg: dict[str,
     if area == 0:
         return [], {}
     vals, counts = np.unique(toothmap[m], return_counts=True)
-    ratios = {int(v): round(float(c) / area, 4) for v, c in zip(vals, counts) if v != 0}
+    ratios = {int(v): round(float(c) / area, 4) for v, c in zip(vals, counts, strict=False) if v != 0}
     if not ratios:
         return [], ratios
     ranked = sorted(ratios.items(), key=lambda kv: -kv[1])
@@ -90,7 +90,7 @@ def fuse_session(views: dict[str, dict[str, Any]], cfg: dict[str, Any], thr: dic
     for view, data in views.items():
         tmap = data["toothmap"]
         vals, counts = np.unique(tmap, return_counts=True)
-        for v, c in zip(vals, counts):
+        for v, c in zip(vals, counts, strict=False):
             if v != 0 and c >= min_vis:
                 seen.setdefault(int(v), []).append(view)
         for k, f in enumerate(data["findings"].get("findings", [])):

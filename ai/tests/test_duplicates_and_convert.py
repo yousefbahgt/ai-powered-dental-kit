@@ -8,7 +8,6 @@ from pathlib import Path
 import cv2
 import numpy as np
 import pytest
-
 from dentalai.audit.convert import (
     assert_no_patient_leak,
     coco_to_yolo,
@@ -17,7 +16,8 @@ from dentalai.audit.convert import (
     sam_pseudo_masks,
     yolo_to_coco,
 )
-from dentalai.audit.find_duplicates import group_near_duplicates, run as run_dups
+from dentalai.audit.find_duplicates import group_near_duplicates
+from dentalai.audit.find_duplicates import run as run_dups
 
 
 def test_duplicates_and_leak(yolo_box_ds: Path, tmp_path: Path) -> None:
@@ -76,7 +76,7 @@ def test_sam_pseudo_masks_with_fake_predictor(yolo_box_ds: Path, tmp_path: Path)
     df = sam_pseudo_masks(yolo_box_ds / "images", yolo_box_ds / "labels", tmp_path / "seg",
                           {"review_min_ratio": 0.3, "review_max_ratio": 0.95}, predictor=fake)
     assert len(df) > 0 and df.needs_review.any() and (~df.needs_review).any()
-    any_poly = any(len(l.split()) > 5 for f in (tmp_path / "seg").glob("*.txt") for l in f.read_text().splitlines())
+    any_poly = any(len(line.split()) > 5 for f in (tmp_path / "seg").glob("*.txt") for line in f.read_text().splitlines())
     assert any_poly
 
 
@@ -86,7 +86,7 @@ def test_patient_split_no_leak() -> None:
     s = make_patient_splits(images, groups, {"seed": 42, "val": 0.15, "test": 0.15})
     assert sum(len(v) for v in s.values()) == len(images)
     assert all(len(v) > 0 for v in s.values())
-    pid = dict(zip(images, groups))
+    pid = dict(zip(images, groups, strict=False))
     for a in s:
         for b in s:
             if a < b:

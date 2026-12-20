@@ -8,9 +8,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 import pytest
-from PIL import Image
-
 from dentalai.synth import VIEW_LAYOUT, make_view
+from PIL import Image
 
 VIEWS_FOR_DS = ["front", "right", "left"]
 

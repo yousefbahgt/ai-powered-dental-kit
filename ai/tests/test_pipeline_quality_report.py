@@ -8,7 +8,6 @@ from pathlib import Path
 import cv2
 import numpy as np
 import pytest
-
 from dentalai.capture.quality import check
 from dentalai.capture.tune import tune
 from dentalai.common import load_config, read_json

@@ -133,7 +133,7 @@ def prepare(images: str | Path, labels: str | Path, cfg: dict[str, Any], out_roo
     else:
         splits = {"train": [], "val": [], "test": []}
     splits["train"] += meta[meta.train_only].image.tolist()
-    assert_no_patient_leak(splits, dict(zip(meta.image, meta.patient_id)))
+    assert_no_patient_leak(splits, dict(zip(meta.image, meta.patient_id, strict=False)))
     write_splits(splits, splits_dir)
     which = {im: s for s, ims in splits.items() for im in ims}
     meta["split"] = meta.image.map(which)

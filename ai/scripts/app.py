@@ -19,7 +19,6 @@ from typing import Any
 
 import cv2
 import numpy as np
-
 from dentalai.capture.quality import check
 from dentalai.common import VIEWS, load_config, write_json
 from dentalai.pipeline import run_session

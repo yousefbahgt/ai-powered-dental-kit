@@ -5,9 +5,10 @@ from __future__ import annotations
 import json
 import random
 import time
+from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any
 
 import cv2
 import numpy as np
@@ -42,7 +43,7 @@ EXPECTED_QUADRANTS: dict[str, set[int]] = {
 }
 
 
-def df_to_markdown(df: "Any") -> str:
+def df_to_markdown(df: Any) -> str:
     """Render a pandas DataFrame as a GitHub markdown table without extra dependencies."""
     cols = [str(c) for c in df.columns]
     lines = ["| " + " | ".join(cols) + " |", "| " + " | ".join("---" for _ in cols) + " |"]
@@ -135,7 +136,7 @@ def write_image(path: str | Path, image: np.ndarray) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     ok, buf = cv2.imencode(path.suffix or ".png", image)
     if not ok:
-        raise IOError(f"could not encode image for {path}")
+        raise OSError(f"could not encode image for {path}")
     buf.tofile(str(path))
 
 

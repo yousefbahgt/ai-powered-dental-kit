@@ -53,8 +53,12 @@ def normalize_command(cmd: str) -> str:
     raise ValueError(f"unknown command: {cmd!r}")
 
 
+def _onoff(v) -> str:
+    return "ON " if v else "off"
+
+
 def describe(s: dict) -> str:
-    onoff = lambda v: "ON " if v else "off"
+    onoff = _onoff
     return (f"water {onoff(s['WATER'])} | air {onoff(s['AIR'])} | suction {onoff(s['SUCTION'])} | "
             f"LED {onoff(s['LED'])} | motor {s['DRILL']:3d}/255 | "
             f"clean tank {'full' if s['water_tank_full'] else 'LOW'} | "

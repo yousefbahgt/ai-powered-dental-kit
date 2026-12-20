@@ -1,6 +1,11 @@
 # Caries screening app: YOLO11 detection, three risk levels and a six-region dental chart (Gradio)
 # Run with: python scripts/colab_chart_app.py  (set DENTAL_WEIGHTS and DENTAL_THRESHOLDS first)
-import os, yaml, numpy as np, pandas as pd, cv2
+import os
+
+import cv2
+import numpy as np
+import pandas as pd
+import yaml
 from PIL import Image, ImageDraw, ImageFont
 
 WEIGHTS = os.environ.get("DENTAL_WEIGHTS", "/content/m/export/caries_E2_1024.pt")
@@ -69,7 +74,7 @@ def draw_chart(state, counts):
     d.text((20, 12), "Dental Chart (region level)", fill=(20, 30, 50), font=f_big)
     d.text((20, 46), "Patient's RIGHT  <-------------------------------------->  Patient's LEFT", fill=(90, 90, 90), font=f_small)
     bw, bh, gap, x0 = 290, 150, 20, 25
-    for row, (jaw, y0) in enumerate([("U", 80), ("L", 250)]):
+    for jaw, y0 in [("U", 80), ("L", 250)]:
         d.text((x0, y0 - 2), "UPPER" if jaw == "U" else "LOWER", fill=(20, 30, 50), font=f_small)
         for i, pos in enumerate(["R", "A", "L"]):
             r = jaw + pos
@@ -91,7 +96,7 @@ def draw_chart(state, counts):
 
 
 def analyze(fr, ri, le, up, lo, swap, conf):
-    imgs = dict(zip([v for v, _ in VIEWS], [fr, ri, le, up, lo]))
+    imgs = dict(zip([v for v, _ in VIEWS], [fr, ri, le, up, lo], strict=False))
     state = {r: "unseen" for r in REGIONS}
     counts = {r: 0 for r in REGIONS}
     gallery, rows = [], []

@@ -124,7 +124,7 @@ def _convert_one(args: tuple[str, dict[str, Any], str, dict[int, int], int, int,
             if (pts[:, 0] < -2).any() or (pts[:, 0] > W + 2).any() or (pts[:, 1] < -2).any() or (pts[:, 1] > H + 2).any():
                 oob += 1
             nx, ny = np.clip(pts[:, 0] / W, 0, 1), np.clip(pts[:, 1] / H, 0, 1)
-            lines.append(f"{fdi2cls[fdi]} " + " ".join(f"{x:.5f} {y:.5f}" for x, y in zip(nx, ny)))
+            lines.append(f"{fdi2cls[fdi]} " + " ".join(f"{x:.5f} {y:.5f}" for x, y in zip(nx, ny, strict=False)))
             if gt is not None:
                 cv2.fillPoly(gt, [np.round(pts * s).astype(np.int32)], int(fdi))
     lab = out_p / "labels" / f"{key}.txt"

@@ -733,7 +733,7 @@ def run_audit(dataset: str | Path, output: str | Path, cfg: dict[str, Any]) -> d
             "tiny_boxes": int(sum(r < tiny_thr for r in ratios)),
         },
         "image_sizes": {
-            "top": dict(Counter(f"{w}x{h}" for w, h in zip(img_df.width, img_df.height)).most_common(5)) if len(img_df) else {},
+            "top": dict(Counter(f"{w}x{h}" for w, h in zip(img_df.width, img_df.height, strict=False)).most_common(5)) if len(img_df) else {},
             "extensions": dict(Counter(img_df.ext)) if len(img_df) else {},
         },
         "modality": {"sampled": len(gscores), "grayscale_fraction": round(gray_frac, 3)},

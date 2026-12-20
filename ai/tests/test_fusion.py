@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import numpy as np
-
 from dentalai.common import mask_to_rle
 from dentalai.fusion.fuse import fuse_session
 
