@@ -26,6 +26,12 @@ cd android
 
 Or open the `android` folder in Android Studio and press **Run**.
 
+Unit tests (status parsing and command strings in `ArduinoProtocol.kt`):
+
+```bash
+./gradlew testDebugUnitTest
+```
+
 ## Use
 
 1. Pair the phone with the HC-05 in the Android Bluetooth settings (default PIN is usually `1234`).
@@ -39,4 +45,4 @@ Or open the `android` folder in Android Studio and press **Run**.
 | Min SDK | 26 (Android 8.0) |
 | Target SDK | 37 |
 | Permissions | `BLUETOOTH_CONNECT` (Android 12+), `BLUETOOTH` / `BLUETOOTH_ADMIN` (Android 11 and below), `INTERNET` (AI tab) |
-| Main files | `MainActivity.kt` (UI and pages), `BluetoothController.kt` (SPP link), `AiPage.kt` (AI tab) |
+| Main files | `MainActivity.kt` (UI and pages), `BluetoothController.kt` (SPP link), `ArduinoProtocol.kt` (status parsing, commands), `AiPage.kt` (AI tab) |

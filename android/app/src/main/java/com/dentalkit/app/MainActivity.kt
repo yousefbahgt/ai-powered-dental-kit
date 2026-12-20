@@ -49,21 +49,8 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private fun parseArduinoStatus(line: String): Map<String, String>? {
-    if (!line.startsWith("STAT,")) return null
-
-    return line.removePrefix("STAT,")
-        .split(",")
-        .mapNotNull { item ->
-            val parts = item.split("=", limit = 2)
-            if (parts.size == 2) {
-                parts[0].trim() to parts[1].trim()
-            } else {
-                null
-            }
-        }
-        .toMap()
-}
+private fun parseArduinoStatus(line: String): Map<String, String>? =
+    ArduinoProtocol.parseFields(line)
 
 @SuppressLint("MissingPermission")
 @Composable
