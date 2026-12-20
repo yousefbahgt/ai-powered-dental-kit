@@ -1,0 +1,4 @@
+# Task 4.1
+min_overlap: 0.30
+second_tooth_overlap: 0.35
+min_visible_area_px: 800

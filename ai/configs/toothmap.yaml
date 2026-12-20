@@ -1,0 +1,10 @@
+# Task 2.1 tooth map
+backend: yolo              # yolo | segmentanytooth | mock (mock reads <image>.toothmap.png next to the image)
+yolo_weights: weights/toothmap_v1.pt
+yolo_imgsz: 1024
+yolo_conf: 0.25
+repo_dir: third_party/segmentanytooth   # git clone of github.com/thangngoc89/segmentanytooth
+weight_dir: weights/segmentanytooth
+sam_batch_size: 8
+min_area_px: 400
+iou_match: 0.5             # Task 2.2 numbering match threshold

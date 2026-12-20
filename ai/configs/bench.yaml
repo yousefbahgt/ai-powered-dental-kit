@@ -1,0 +1,7 @@
+# Task 7.1
+format: onnx               # onnx | openvino | ncnn | engine
+half: false
+int8: false
+sessions_dir: data/bench_sessions
+max_sessions: 20
+max_recall_drop: 0.02

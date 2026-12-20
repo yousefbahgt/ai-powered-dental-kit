@@ -1,0 +1,6 @@
+# Task 0.3 duplicate and leakage check
+hash_size: 8
+hamming_threshold: 6
+apply_exif: true
+preview_groups: 20
+splits_dir: data/splits   # optional; train.txt/val.txt/test.txt with one image path per line

@@ -1,0 +1,5 @@
+# Written by eval/choose_thresholds.py on the VAL set. Placeholder values until then.
+t_low: 0.25
+t_med: 0.45
+t_high: 0.65
+source: placeholder

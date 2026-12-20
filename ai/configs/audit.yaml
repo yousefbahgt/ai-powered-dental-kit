@@ -1,0 +1,20 @@
+# Task 0.2 dataset audit
+seed: 42
+grid_size: 50            # images drawn in the label preview grid
+grid_cols: 10
+grid_cell_px: 256
+apply_exif: true         # rotate images like a viewer does before drawing labels
+# Regex tried in order on the relative path; the first named group "pid" that matches wins.
+patient_id_patterns:
+  - '_(?P<pid>\d{3}-\d{3}-\d+)-\d{2}_'   # 6,313 dataset: anonymous_003-007-1002-01_...
+  - '(?P<pid>(?:patient|pt|p)[_-]?\d+)'
+  - '(?P<pid>(?:subject|subj|s)[_-]?\d+)'
+  - '^(?P<pid>[^/\\]+)[/\\]'          # first folder name
+  - '^(?P<pid>[A-Za-z0-9]+)[_-]'      # filename prefix before _ or -
+min_patient_ids: 10      # fewer distinct ids than this is not treated as a patient id
+# Names of class ids for YOLO datasets without a data.yaml. Leave empty to use ids.
+class_names: {}
+tiny_box_ratio: 0.0005   # box area / image area below this is flagged as tiny
+# Label formats tried in this order; with single_format only the first one found is parsed.
+formats: [yolo, coco, voc, mask]
+single_format: true

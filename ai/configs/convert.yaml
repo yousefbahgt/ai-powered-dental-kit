@@ -1,0 +1,4 @@
+# Task 1.5 SAM pseudo masks
+sam_model: sam2_b.pt
+review_min_ratio: 0.30    # mask area / box area below this goes to manual review
+review_max_ratio: 0.95

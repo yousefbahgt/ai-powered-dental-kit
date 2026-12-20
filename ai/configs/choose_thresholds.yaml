@@ -1,0 +1,5 @@
+# Task 3.3
+iou_match: 0.3
+target_recall: 0.90
+target_precision_med: 0.60
+target_precision_high: 0.80

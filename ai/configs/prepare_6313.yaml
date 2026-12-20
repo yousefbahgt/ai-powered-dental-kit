@@ -1,0 +1,18 @@
+# Preparation of the 6,313-image intraoral caries dataset (Zenodo 14827784), Darknet_YOLO labels.
+# YOLO class 0 = "D" (decayed permanent tooth), class 1 = "d" (decayed primary tooth).
+# Both become one class: caries. "M"/"m" (missing tooth) are not in the YOLO export.
+seed: 42
+train: 0.70
+val: 0.15
+test: 0.15
+class_map: {0: 0, 1: 0}
+class_names: [caries]
+# anonymous_003-007-1002-01_1731041206649_Frontal_View.jpg -> patient 003-007-1002
+patient_id_patterns:
+  - '_(?P<pid>\d{3}[-_]\d{3}[-_]\d+)[-_]\d{2}_'
+# pilot images carry only a timestamp, no patient id: keep them in train so they cannot leak
+train_only_dirs: [pilot]
+missing_label: drop        # drop | negative ; check the audit counts before switching to negative
+output_root: data/processed
+splits_dir: data/splits
+overwrite: true

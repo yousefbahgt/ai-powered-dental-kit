@@ -1,0 +1,9 @@
+# Task 4.3
+toothmap_config: configs/toothmap.yaml
+findings_config: configs/findings.yaml
+fusion_config: configs/fusion.yaml
+thresholds: configs/thresholds.yaml
+quality_config: configs/quality.yaml
+report_config: configs/report.yaml
+findings_backend: yolo     # yolo | mock
+skip_failed_quality: false # true = do not analyse images that failed the quality gate

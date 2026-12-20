@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dentalai"
+version = "0.1.0"
+description = "AI-Powered Dental Kit: caries screening, tooth map (FDI) and dental chart pipeline"
+requires-python = ">=3.10"
+dependencies = [
+  "opencv-python-headless>=4.8",
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "matplotlib>=3.7",
+  "pyyaml>=6.0",
+  "pillow>=10.0,<13",
+  "imagehash>=4.3",
+  "pycocotools>=2.0.7",
+  "scikit-learn>=1.3",
+  "reportlab>=4.0",
+  "arabic-reshaper>=3.0",
+  "python-bidi>=0.4",
+]
+
+[project.optional-dependencies]
+train = ["ultralytics>=8.3", "mlflow>=2.10"]
+app = ["gradio>=4.0"]
+dev = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,15 @@
+# IOP-Compass -> YOLO-seg (Task 2, own tooth map model)
+seed: 42
+train: 0.70
+val: 0.15
+test: 0.15
+max_side: 1280        # photos are ~4000 px; 1280 keeps teeth sharp and the dataset around 1-2 GB
+jpeg_quality: 95
+keep_primary: false   # true would add primary teeth (51-85) as classes if the data has them
+max_patients: null    # set e.g. 200 for a quick trial run
+splits_dir: data/splits_iop
+# written into the generated toothmap_train.yaml
+model: yolo11s-seg.pt
+imgsz: 1024
+epochs: 80
+batch: 8

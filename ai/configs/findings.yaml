@@ -1,0 +1,31 @@
+# Task 3.1 caries model (Task 0.5 baseline = model yolo11s.pt, imgsz 640, epochs 50)
+seed: 42
+model: yolo11s.pt          # yolo11s-seg.pt for segmentation
+task: detect               # detect | segment
+data_root: data/processed  # contains images/ and labels/ in YOLO layout
+splits_dir: data/splits
+class_names: [caries]
+imgsz: 1024
+epochs: 100
+batch: 8
+patience: 30
+device: null               # null lets ultralytics choose
+project: runs/findings
+name: caries_v1
+mlflow: true
+mlflow_experiment: dental-ai-bag
+augment:
+  hsv_h: 0.005
+  hsv_s: 0.3
+  hsv_v: 0.3
+  fliplr: 0.5
+  flipud: 0.0
+  mosaic: 1.0
+  close_mosaic: 10
+  degrees: 5.0
+  scale: 0.3
+infer:
+  weights: weights/caries_v1.pt
+  conf: 0.05               # keep low; real filtering happens with thresholds.yaml
+  iou: 0.5
+  model_name: caries_v1

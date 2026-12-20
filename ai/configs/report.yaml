@@ -1,0 +1,4 @@
+# Task 4.2
+font_path: /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+disclaimer_ar: "هذا التقرير أداة فحص مبدئي وليس تشخيصًا. يجب مراجعة طبيب أسنان."
+overlay_max_side: 1024
