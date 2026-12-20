@@ -3,11 +3,10 @@ import threading
 import time
 from datetime import datetime
 
-from flask import Flask, Response, jsonify, render_template, request
-
 import config
 from camera import Camera
 from database import Database
+from flask import Flask, Response, jsonify, render_template, request
 from serial_manager import SerialManager
 
 # Tank states that raise a warning event: (field, label, warning value, details)

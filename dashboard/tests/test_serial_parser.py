@@ -1,5 +1,4 @@
 import pytest
-
 from serial_manager import SerialManager, is_valid_command, parse_status_line
 
 LINE = "STAT,WATER=1,AIR=0,SUCTION=1,DRILL=120,LED=0,WATER_FLOAT=1,WASTE_FLOAT=0,PEDAL=1"

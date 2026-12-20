@@ -1,5 +1,4 @@
 import pytest
-
 from app import create_app, tank_alarms
 from database import Database
 from serial_manager import SerialManager
