@@ -19,3 +19,4 @@ jobs:
             - firmware/dental_unit
           libraries: |
             - name: LiquidCrystal I2C
+          enable-warnings-report: true
