@@ -1,0 +1,26 @@
+name: Bug report
+description: Something in the firmware, app, dashboard or AI does not work as expected
+labels: [bug]
+body:
+  - type: dropdown
+    id: part
+    attributes:
+      label: Part of the kit
+      options: [Firmware, Android app, PC dashboard, AI screening, Hardware, Documentation]
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you saw instead.
+    validations: {required: true}
+  - type: textarea
+    id: logs
+    attributes:
+      label: Status lines or logs
+      description: Paste the STAT lines, the dashboard event log or the Python traceback.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Commit or release
