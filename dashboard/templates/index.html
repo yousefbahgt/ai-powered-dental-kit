@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dental Kit | Smart Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-icon">DK</div><div><b>DENTAL KIT</b><small>SMART CONTROL CENTER</small></div></div>
+  <nav>
+    <a class="nav active" href="#overview">▦ <span>Overview</span></a>
+    <a class="nav" href="#tanks">◫ <span>Tank Monitoring</span></a>
+    <a class="nav" href="#actuators">◉ <span>Pumps & Actuators</span></a>
+    <a class="nav" href="#tools">⌁ <span>Hand Tools</span></a>
+    <a class="nav" href="#camera">◎ <span>Camera</span></a>
+    <a class="nav" href="#alarms">⚑ <span>Alarms & Events</span></a>
+    <a class="nav" href="#history">▤ <span>History & Reports</span></a>
+    <a class="nav" href="#settings">⚙ <span>Settings</span></a>
+  </nav>
+  <div class="sidebar-foot"><span class="pulse"></span> Local workstation</div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow">PORTABLE DENTAL TRAINING UNIT</div><h1>System Overview</h1></div>
+<div class="top-actions"><span id="clock">--:--:--</span><div class="connection-pill" id="connectionPill"><i></i><span>Disconnected</span></div></div></header>
+<section class="connect-strip">
+  <div><b>Arduino USB Connection</b><small id="serialHint">Select the Arduino COM port and connect at 9600 baud.</small></div>
+  <select id="portSelect"><option value="">Scanning COM ports...</option></select>
+  <button class="btn primary" id="connectBtn">Connect</button><button class="btn ghost" id="refreshPorts">↻</button>
+</section>
+<section id="overview" class="section">
+ <div class="section-heading"><div><h2>Live system status</h2><p>Real-time information received from Arduino Mega 2560</p></div><span class="live-tag"><i></i> LIVE</span></div>
+ <div class="stats-grid">
+  <article class="stat-card"><div class="stat-label">CONTROLLER</div><div class="stat-value" id="controllerState">OFFLINE</div><div class="stat-sub" id="lastSeen">No telemetry received</div></article>
+  <article class="stat-card"><div class="stat-label">WATER TANK</div><div class="stat-value" id="waterTank">--</div><div class="stat-sub">Float switch status</div></article>
+  <article class="stat-card"><div class="stat-label">WASTE TANK</div><div class="stat-value" id="wasteTank">--</div><div class="stat-sub">Float switch status</div></article>
+  <article class="stat-card"><div class="stat-label">ACTIVE OUTPUTS</div><div class="stat-value" id="activeOutputs">0</div><div class="stat-sub">Reported as ON by Arduino</div></article>
+ </div>
+</section>
+<section id="tanks" class="section">
+ <div class="section-heading"><div><h2>Tank monitoring</h2><p>Discrete float-switch feedback; not a percentage level measurement</p></div></div>
+ <div class="two-grid">
+  <article class="panel tank-panel"><div class="panel-head"><div><h3>Fresh water tank</h3><small>WATER RESERVOIR</small></div><span class="tag" id="waterTankTag">UNKNOWN</span></div><div class="tank-visual"><div class="tank-shape"><div class="tank-fill" id="waterFill"></div><span>H₂O</span></div><div><b id="waterTankLarge">No data</b><p>Mega D7 · LOW = FULL</p></div></div></article>
+  <article class="panel tank-panel"><div class="panel-head"><div><h3>Waste tank</h3><small>WASTE RESERVOIR</small></div><span class="tag" id="wasteTankTag">UNKNOWN</span></div><div class="tank-visual"><div class="tank-shape waste"><div class="tank-fill" id="wasteFill"></div><span>WASTE</span></div><div><b id="wasteTankLarge">No data</b><p>Mega D10 · LOW = FULL</p></div></div></article>
+ </div>
+</section>
+<section id="actuators" class="section">
+ <div class="section-heading"><div><h2>Pumps & actuators</h2><p>Commands are sent to Arduino; output feedback depends on its telemetry</p></div></div>
+ <div class="device-grid">
+  <article class="device-card"><div class="device-top"><span class="device-icon">💧</span><span class="tag" id="waterPumpState">UNKNOWN</span></div><h3>Water pump</h3><p>Fresh water delivery</p><div class="device-actions"><button class="btn on" onclick="sendCommand('W1')">ON</button><button class="btn off" onclick="sendCommand('W0')">OFF</button></div></article>
+  <article class="device-card"><div class="device-top"><span class="device-icon">〰</span><span class="tag" id="airPumpState">UNKNOWN</span></div><h3>Air pump</h3><p>Air delivery</p><div class="device-actions"><button class="btn on" onclick="sendCommand('A1')">ON</button><button class="btn off" onclick="sendCommand('A0')">OFF</button></div></article>
+  <article class="device-card"><div class="device-top"><span class="device-icon">♧</span><span class="tag" id="suctionState">UNKNOWN</span></div><h3>Suction pump</h3><p>Waste extraction</p><div class="device-actions"><button class="btn on" onclick="sendCommand('S1')">ON</button><button class="btn off" onclick="sendCommand('S0')">OFF</button></div></article>
+  <article class="device-card"><div class="device-top"><span class="device-icon">↔</span><span class="tag" id="comboState">UNKNOWN</span></div><h3>Water + Air (B)</h3><p>Combined remote demand: water and air together</p><div class="device-actions"><button class="btn on" onclick="sendCommand('B1')">ON</button><button class="btn off" onclick="sendCommand('B0')">OFF</button></div></article>
+ </div>
+</section>
+<section id="tools" class="section">
+ <div class="section-heading"><div><h2>Hand tools</h2><p>Foot pedal, micromotor drill and curing light</p></div></div>
+ <div class="two-grid">
+  <article class="panel"><div class="panel-head"><div><h3>Mini drill</h3><small>PWM SPEED CONTROL</small></div><span class="tag" id="drillState">UNKNOWN</span></div><div class="speed-display"><strong id="pwmValue">0</strong><span>PWM / 255</span></div><input type="range" id="drillSlider" min="0" max="255" value="0"><div class="range-labels"><span>0 · STOP</span><span>255 · MAX COMMAND</span></div><button class="btn primary wide" onclick="setDrill()">Apply drill speed</button><p class="muted" id="pedalState">Foot pedal: unknown</p></article>
+  <article class="panel"><div class="panel-head"><div><h3>Blue curing LED</h3><small>20 SECOND TIMER</small></div><span class="tag" id="ledState">UNKNOWN</span></div><div class="timer"><strong id="timerDisplay">20</strong><span>SECONDS</span></div><div class="device-actions"><button class="btn on" onclick="sendCommand('L1')">START</button><button class="btn off" onclick="sendCommand('L0')">STOP</button></div><p class="muted">Timer completion is managed by Arduino firmware.</p></article>
+ </div>
+</section>
+<section id="camera" class="section">
+ <div class="section-heading"><div><h2>USB endoscope</h2><p>Independent camera connection to the computer (not through Arduino)</p></div></div>
+ <div class="panel camera-panel">
+  <div class="camera-view"><img id="cameraFeed" alt="Camera feed" hidden><div id="cameraPlaceholder">USB ENDOSCOPE OFFLINE</div></div>
+  <div class="camera-controls">
+   <select id="cameraSelect"><option value="0">Camera 0</option></select>
+   <button class="btn ghost" id="detectCameras">&#8635; Detect</button>
+   <button class="btn primary" onclick="cameraAction('open')">Open USB camera</button>
+   <button class="btn ghost" onclick="cameraAction('close')">Close camera</button>
+  </div>
+  <p class="camera-hint">Connect the USB endoscope before detection. Select its camera index here; do not select the laptop webcam. On many Windows laptops the USB camera is Camera 1, while the built-in webcam is Camera 0.</p>
+ </div>
+</section>
+<section id="alarms" class="section">
+ <div class="section-heading"><div><h2>Alarms & events</h2><p>Warnings and connection events recorded locally</p></div><button class="btn ghost" onclick="loadEvents()">Refresh</button></div>
+ <div class="panel table-panel"><table><thead><tr><th>TIME</th><th>LEVEL</th><th>EVENT</th><th>DETAILS</th></tr></thead><tbody id="eventsBody"><tr><td colspan="4">No events yet</td></tr></tbody></table></div>
+</section>
+<section id="history" class="section">
+ <div class="section-heading"><div><h2>Data history</h2><p>Recent telemetry samples stored in SQLite</p></div></div>
+ <div class="panel chart-panel"><canvas id="historyChart"></canvas></div>
+ <div class="panel table-panel"><table><thead><tr><th>TIME</th><th>WATER TANK</th><th>WASTE TANK</th><th>WATER PUMP</th><th>SUCTION</th><th>DRILL PWM</th></tr></thead><tbody id="historyBody"><tr><td colspan="6">Waiting for telemetry</td></tr></tbody></table></div>
+</section>
+<section id="settings" class="section">
+ <div class="section-heading"><div><h2>System settings & protocol</h2><p>Current Arduino Mega 2560 communication configuration</p></div></div>
+ <div class="panel settings-grid"><div><b>Connection</b><span>USB Serial</span></div><div><b>Baud rate</b><span>9600</span></div><div><b>Line ending</b><span>Newline (\n)</span></div><div><b>Controller</b><span>Arduino Mega 2560</span></div><div class="protocol"><b>Commands</b><code>W1/W0 · A1/A0 · B1/B0 (water + air) · S1/S0 · L1/L0 · D:0-255 · OFF · Q · H</code></div></div>
+ <div class="notice warning">Safety: the web dashboard is an interface, not a safety controller. Keep tank interlocks, emergency stop behavior and motor protection in Arduino hardware/firmware. Test with pumps disconnected or safely unloaded first.</div>
+</section>
+<footer>PORTABLE DENTAL TRAINING KIT <span>LOCAL DASHBOARD · v1.1</span></footer>
+</main></div>
+<div id="toast" class="toast"></div>
+<script src="{{ url_for('static',filename='js/app.js') }}"></script>
+</body></html>
