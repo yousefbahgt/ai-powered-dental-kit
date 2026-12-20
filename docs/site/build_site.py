@@ -28,6 +28,8 @@ LINKS = {
 
 
 def rewrite(text: str) -> str:
+    # let MkDocs parse the Markdown inside centered HTML blocks (title, badges, links)
+    text = text.replace('<div align="center">', '<div align="center" markdown>')
     text = re.sub(r"(\.\./)+docs/", "", text)          # ../docs/images/x -> images/x
     text = re.sub(r'(src=")docs/', r"\1", text)       # <img src="docs/...">
     text = re.sub(r"\]\(docs/", "](", text)           # [x](docs/...)
