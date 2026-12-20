@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.2.0] - 2026-12-20
+
+### Added
+- Circuit diagrams on three sheets (controller, MOSFET driver stages, power) with their schemdraw sources in `docs/diagrams/src/schematics`.
+- Circuit and power schematic sections in `docs/hardware.md`.
+
+### Changed
+- Report: schematics in Chapter 3 next to the text that describes them, and a bring-up procedure in section 3.11.
+
 ## [1.1.0] - 2026-12-20
 
 ### Added

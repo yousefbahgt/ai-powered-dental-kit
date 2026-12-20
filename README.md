@@ -50,6 +50,8 @@ This kit puts the main functions of a dental chair in one carry case and adds an
 | Interfaces | Android app (Bluetooth SPP), PC dashboard (Flask over USB serial), local controls |
 | Imaging and AI | USB endoscope, YOLO11 caries detector served with Gradio |
 
+Schematics: [controller](docs/diagrams/schematic_controller.png) · [driver stages](docs/diagrams/schematic_drivers.png) · [power](docs/diagrams/schematic_power.png) (notes in [hardware.md](docs/hardware.md#circuit-diagrams))
+
 More diagrams: [power](docs/diagrams/power.png) · [fluid paths](docs/diagrams/fluid.png) · [safety layers](docs/diagrams/safety.png) · [session workflow](docs/diagrams/workflow.png) · [firmware flow](docs/diagrams/fw_cmd.png) · [app flow](docs/diagrams/app.png) · [dashboard](docs/diagrams/pcdash.png) · [AI pipeline](docs/diagrams/ai_flow.png)
 
 ## Repository layout
