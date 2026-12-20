@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+title: "AI-Powered Dental Kit: a portable dental unit with intraoral imaging and AI-based caries screening"
+type: software
+license: MIT
+repository-code: "https://github.com/yousefbahgt/ai-powered-dental-kit"
+authors:
+  - given-names: Yousef Mohamed Abdelmonem
+    family-names: Bahgt
+  - given-names: Ahmed Mahmoud Mohamed
+    family-names: Ali
+  - given-names: Kholoud Mohamed
+    family-names: Mostafa
+  - given-names: Randa Hamdy
+    family-names: Abdelmajed
+  - given-names: Michael Ashraf
+    family-names: Zaref
+  - given-names: Keven Emad
+    family-names: Fathy
+  - given-names: Amr Mohamed
+    family-names: Farouk
+  - given-names: Andria Ayman
+    family-names: Moris
+  - given-names: Aliaa Omar
+    family-names: Mohamed
+  - given-names: Basma Reda
+    family-names: Mohamed
+keywords: [dental, caries detection, YOLO11, Arduino, Android, medical devices]

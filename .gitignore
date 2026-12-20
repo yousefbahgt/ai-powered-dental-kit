@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# AI data, weights and runs (never commit datasets or trained weights)
+ai/data/raw/*
+ai/data/interim/*
+ai/data/processed/*
+!ai/data/**/.gitkeep
+ai/weights/*
+!ai/weights/.gitkeep
+ai/outputs/
+runs/
+mlruns/
+*.pt
+*.onnx
+*.tflite
+
+# Dashboard runtime data
+dashboard/**/*.db
+dashboard/**/*.sqlite
+dashboard/**/*.sqlite3
+
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/app/release/
+android/local.properties
+android/.idea/
+android/captures/
+android/.kotlin/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+dashboard/data/
+dashboard/.venv/
