@@ -1,0 +1,20 @@
+digraph G { rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=12, bgcolor="white", pad=0.25, nodesep=0.35, ranksep=0.45, newrank=true];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="white", color="#1F3A5F", penwidth=1.4, margin="0.16,0.08"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#6E7887", arrowsize=0.75, penwidth=1.2, fontcolor="#3A4656"];
+
+
+ st [label="App start", shape=box, style="rounded,filled,bold", fillcolor="#2E5C8A", fontcolor="white", color="#2E5C8A"];
+ perm [label=<<B>Request Bluetooth permissions</B>>];
+ con [label=<<B>CONNECT</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">find paired HC-05, open SPP socket</FONT>>];
+ ok [label="Connected?", shape=diamond, style="filled", fillcolor="#F4F7FB", color="#2E5C8A", margin="0.05,0.03"];
+ err [label=<<B>Show NOT CONNECTED</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">controls disabled</FONT>>];
+ rx [label=<<B>Reader thread</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">read lines from socket</FONT>>];
+ parse [label=<<B>Parse STAT line</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">update state</FONT>>];
+ ui [label=<<B>Compose UI recomposes</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">Dashboard, Monitor</FONT>>];
+ act [label=<<B>User action</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">press, release, toggle, slider</FONT>>, shape=parallelogram, style="filled", fillcolor="#F4F7FB", color="#2E5C8A"];
+ tx [label=<<B>Send command</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">W1 / W0, S1, D:n, OFF ...</FONT>>];
+ ai [label=<<B>AI tab</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">load Gradio link in WebView</FONT>>];
+ st->perm->con->ok; ok->err [label=" no"]; err->con [label=" retry", constraint=false]; ok->rx [label=" yes"]; rx->parse->ui; ui->act->tx; tx->rx [style=dashed, label=" reply", constraint=false]; ui->ai [style=dotted];
+
+}

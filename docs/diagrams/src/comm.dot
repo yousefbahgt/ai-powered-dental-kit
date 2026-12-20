@@ -1,0 +1,16 @@
+digraph G { rankdir=LR;
+  graph [fontname="DejaVu Sans", fontsize=12, bgcolor="white", pad=0.25, nodesep=0.35, ranksep=0.45, newrank=true];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="white", color="#1F3A5F", penwidth=1.4, margin="0.16,0.08"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#6E7887", arrowsize=0.75, penwidth=1.2, fontcolor="#3A4656"];
+
+
+ user [label=<<B>Operator</B>>, shape=ellipse];
+ app [label=<<B>Android app</B>>]; pc [label=<<B>PC dashboard</B>>];
+ hc [label=<<B>HC-05</B>>]; mega [label=<<B>Arduino Mega</B>>, shape=box, style="rounded,filled", fillcolor="#1F3A5F", fontcolor="white", color="#1F3A5F"];
+ user->app [label=" touch"]; user->pc [label=" click"];
+ app->hc [label=" W1, S1, D:120 ...", color="#2E5C8A"]; hc->mega [label=" Serial1", color="#2E5C8A"];
+ pc->mega [label=" Serial0 (USB)", color="#2E5C8A"];
+ mega->hc [label=" STAT,... every 1 s", style=dashed]; hc->app [label=" status", style=dashed]; mega->pc [label=" STAT,...", style=dashed];
+ {rank=same; app; pc}
+
+}

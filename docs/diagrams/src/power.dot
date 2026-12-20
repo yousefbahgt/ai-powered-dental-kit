@@ -1,0 +1,18 @@
+digraph G { rankdir=LR;
+  graph [fontname="DejaVu Sans", fontsize=12, bgcolor="white", pad=0.25, nodesep=0.35, ranksep=0.45, newrank=true];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="white", color="#1F3A5F", penwidth=1.4, margin="0.16,0.08"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#6E7887", arrowsize=0.75, penwidth=1.2, fontcolor="#3A4656"];
+
+
+ ac [label=<<B>AC mains</B>>]; psu [label=<<B>Switched-mode PSU</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">12 V DC, 20 A</FONT>>]; fuse [label=<<B>Fuse</B>>];
+ sw [label=<<B>Main ON/OFF switch</B>>]; es [label=<<B>Emergency stop</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">cuts the 12 V line</FONT>>];
+ bus [label=<<B>12 V distribution</B>>, style="rounded,filled,bold"];
+ s1 [label=<<B>Pump switch</B>>]; s2 [label=<<B>Pump switch</B>>]; s3 [label=<<B>Pump switch</B>>];
+ q1 [label=<<B>MOSFET</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">water</FONT>>]; q2 [label=<<B>MOSFET</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">air</FONT>>]; q3 [label=<<B>MOSFET</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">vacuum</FONT>>]; q4 [label=<<B>MOSFET</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">LED</FONT>>]; q5 [label=<<B>MOSFET + flyback diode</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">micromotor</FONT>>];
+ l1 [label=<<B>Water pump</B>>]; l2 [label=<<B>Air pump</B>>]; l3 [label=<<B>Vacuum pump</B>>]; l4 [label=<<B>3 W blue LED</B>>]; l5 [label=<<B>Micromotor</B>>];
+ usb [label=<<B>USB 5 V</B>>]; mega [label=<<B>Arduino Mega + HC-05</B>>, shape=box, style="rounded,filled", fillcolor="#1F3A5F", fontcolor="white", color="#1F3A5F"]; gnd [label=<<B>Common ground</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">12 V GND tied to Arduino GND</FONT>>, shape=note, fillcolor="#F4F7FB"];
+ ac->psu->fuse->sw->es->bus;
+ bus->s1->q1->l1; bus->s2->q2->l2; bus->s3->q3->l3; bus->q4->l4; bus->q5->l5;
+ usb->mega; mega->q1 [style=dashed, label=" gate signals D3, D5, D6, D9, D11"]; mega->gnd [style=dotted, arrowhead=none];
+
+}

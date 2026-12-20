@@ -1,0 +1,19 @@
+digraph G { rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=12, bgcolor="white", pad=0.25, nodesep=0.35, ranksep=0.45, newrank=true];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="white", color="#1F3A5F", penwidth=1.4, margin="0.16,0.08"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#6E7887", arrowsize=0.75, penwidth=1.2, fontcolor="#3A4656"];
+
+
+ st [label="Image received", shape=box, style="rounded,filled,bold", fillcolor="#2E5C8A", fontcolor="white", color="#2E5C8A"];
+ v [label=<<B>Select view</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">frontal, buccal R/L,<BR/>occlusal upper/lower</FONT>>, shape=parallelogram, style="filled", fillcolor="#F4F7FB", color="#2E5C8A"];
+ pre [label=<<B>Pre-process</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">RGB, resize to 1024 px</FONT>>];
+ det [label=<<B>YOLO11 inference</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">boxes + confidence</FONT>>];
+ d [label="Any box above\nlow threshold?", shape=diamond, style="filled", fillcolor="#F4F7FB", color="#2E5C8A", margin="0.05,0.03"];
+ none [label=<<B>Report: no suspected area</B>>];
+ lvl [label=<<B>Assign level</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">low / medium / high</FONT>>];
+ reg [label=<<B>Map box to region</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">view + box centre</FONT>>];
+ ch [label=<<B>Update region chart</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">keep highest level</FONT>>];
+ out [label=<<B>Output</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">annotated image, chart,<BR/>summary + disclaimer</FONT>>, shape=parallelogram, style="filled", fillcolor="#F4F7FB", color="#2E5C8A"];
+ st->v->pre->det->d; d->none [label=" no"]; d->lvl [label=" yes"]; lvl->reg->ch->out; none->out;
+
+}

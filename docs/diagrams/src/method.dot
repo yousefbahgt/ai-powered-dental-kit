@@ -1,0 +1,16 @@
+digraph G { rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=12, bgcolor="white", pad=0.25, nodesep=0.35, ranksep=0.45, newrank=true];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="white", color="#1F3A5F", penwidth=1.4, margin="0.16,0.08"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#6E7887", arrowsize=0.75, penwidth=1.2, fontcolor="#3A4656"];
+
+subgraph cluster_d { label=<<B>1. Design</B>>; labeljust=l; fontcolor="#1F3A5F"; fontsize=11; style="rounded,filled"; fillcolor="#EEF2F7"; color="#C9D1DB"; penwidth=1.0; margin=12;
+m1 [label=<<B>Requirements</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">users, functions, safety</FONT>>]; m2 [label=<<B>Architecture</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">blocks and interfaces</FONT>>]; m1->m2;
+}
+subgraph cluster_b { label=<<B>2. Build</B>>; labeljust=l; fontcolor="#1F3A5F"; fontsize=11; style="rounded,filled"; fillcolor="#EEF2F7"; color="#C9D1DB"; penwidth=1.0; margin=12;
+m3 [label=<<B>Hardware</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">power, drivers, fluids</FONT>>]; m4 [label=<<B>Firmware</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">Arduino Mega</FONT>>]; m5 [label=<<B>Applications</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">Android app, PC dashboard</FONT>>]; m6 [label=<<B>AI model</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">data, training, service</FONT>>]; m3->m4->m5->m6;
+}
+subgraph cluster_v { label=<<B>3. Verify</B>>; labeljust=l; fontcolor="#1F3A5F"; fontsize=11; style="rounded,filled"; fillcolor="#EEF2F7"; color="#C9D1DB"; penwidth=1.0; margin=12;
+m7 [label=<<B>Integration</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">all parts together</FONT>>]; m8 [label=<<B>Testing</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">functions, interlocks, AI</FONT>>]; m9 [label=<<B>Documentation</B><BR/><FONT POINT-SIZE="9" COLOR="#D5DEEA">this report</FONT>>, shape=box, style="rounded,filled", fillcolor="#1F3A5F", fontcolor="white", color="#1F3A5F"]; m7->m8->m9;
+}
+m2->m3; m6->m7; {rank=same; m1; m3; m7}
+}

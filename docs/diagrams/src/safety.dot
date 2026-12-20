@@ -1,0 +1,16 @@
+digraph G { rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=12, bgcolor="white", pad=0.25, nodesep=0.35, ranksep=0.45, newrank=true];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="white", color="#1F3A5F", penwidth=1.4, margin="0.16,0.08"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#6E7887", arrowsize=0.75, penwidth=1.2, fontcolor="#3A4656"];
+
+subgraph cluster_h { label=<<B>Layer 1: Hardware</B>>; labeljust=l; fontcolor="#1F3A5F"; fontsize=11; style="rounded,filled"; fillcolor="#EEF2F7"; color="#C9D1DB"; penwidth=1.0; margin=12;
+s1 [label=<<B>Fuse</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">12 V supply</FONT>>]; s2 [label=<<B>Main switch</B>>]; s3 [label=<<B>Emergency stop</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">cuts the 12 V line</FONT>>]; s4 [label=<<B>Pump switches</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">isolate one pump</FONT>>]; s1->s2->s3->s4 [style=invis];
+}
+subgraph cluster_f { label=<<B>Layer 2: Firmware</B>>; labeljust=l; fontcolor="#1F3A5F"; fontsize=11; style="rounded,filled"; fillcolor="#EEF2F7"; color="#C9D1DB"; penwidth=1.0; margin=12;
+f1 [label=<<B>Water interlock</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">low level blocks water</FONT>>]; f2 [label=<<B>Suction interlock</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">full waste tank blocks suction</FONT>>]; f3 [label=<<B>Curing timer</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">LED off after 20 s</FONT>>]; f4 [label=<<B>Outputs recomputed</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">every loop cycle</FONT>>]; f1->f2->f3->f4 [style=invis];
+}
+subgraph cluster_i { label=<<B>Layer 3: Interfaces</B>>; labeljust=l; fontcolor="#1F3A5F"; fontsize=11; style="rounded,filled"; fillcolor="#EEF2F7"; color="#C9D1DB"; penwidth=1.0; margin=12;
+i1 [label=<<B>ALL SYSTEMS OFF</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">app and dashboard</FONT>>]; i2 [label=<<B>Controls disabled</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">when the link is down</FONT>>]; i3 [label=<<B>Real state shown</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">from telemetry</FONT>>]; i4 [label=<<B>Event log</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">warnings recorded</FONT>>]; i1->i2->i3->i4 [style=invis];
+}
+{rank=same; s1; f1; i1} {rank=same; s4; f4; i4}
+}

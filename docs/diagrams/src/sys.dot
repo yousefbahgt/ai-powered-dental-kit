@@ -1,0 +1,39 @@
+digraph G { rankdir=LR;
+  graph [fontname="DejaVu Sans", fontsize=12, bgcolor="white", pad=0.25, nodesep=0.35, ranksep=0.45, newrank=true];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="white", color="#1F3A5F", penwidth=1.4, margin="0.16,0.08"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#6E7887", arrowsize=0.75, penwidth=1.2, fontcolor="#3A4656"];
+
+subgraph cluster_pw { label=<<B>Power</B>>; labeljust=l; fontcolor="#1F3A5F"; fontsize=11; style="rounded,filled"; fillcolor="#EEF2F7"; color="#C9D1DB"; penwidth=1.0; margin=12;
+
+ ac [label=<<B>AC mains</B>>]; psu [label=<<B>SMPS 12 V / 20 A</B>>]; fuse [label=<<B>Fuse</B>>];
+ sw [label=<<B>Main switch</B>>]; es [label=<<B>Emergency stop</B>>]; bus [label=<<B>12 V bus</B>>];
+ usb [label=<<B>USB 5 V</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">PC or adapter</FONT>>];
+ ac->psu->fuse->sw->es->bus;
+}
+subgraph cluster_ui { label=<<B>User interfaces</B>>; labeljust=l; fontcolor="#1F3A5F"; fontsize=11; style="rounded,filled"; fillcolor="#EEF2F7"; color="#C9D1DB"; penwidth=1.0; margin=12;
+
+ app [label=<<B>Android app</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">Bluetooth SPP</FONT>>]; pc [label=<<B>PC dashboard</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">USB serial</FONT>>];
+ loc [label=<<B>Local controls</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">pedal, 2 buttons</FONT>>]; lcd [label=<<B>LCD 16x2</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">I2C</FONT>>];
+}
+subgraph cluster_ctl { label=<<B>Control</B>>; labeljust=l; fontcolor="#1F3A5F"; fontsize=11; style="rounded,filled"; fillcolor="#EEF2F7"; color="#C9D1DB"; penwidth=1.0; margin=12;
+
+ bt [label=<<B>HC-05</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">Serial1, 9600 baud</FONT>>]; mega [label=<<B>Arduino Mega 2560</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">firmware: commands, interlocks,<BR/>timers, telemetry</FONT>>, shape=box, style="rounded,filled", fillcolor="#1F3A5F", fontcolor="white", color="#1F3A5F"];
+ fl [label=<<B>Float switches</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">water D7, waste D10</FONT>>];
+}
+subgraph cluster_act { label=<<B>Actuators (MOSFET-switched, 12 V)</B>>; labeljust=l; fontcolor="#1F3A5F"; fontsize=11; style="rounded,filled"; fillcolor="#EEF2F7"; color="#C9D1DB"; penwidth=1.0; margin=12;
+
+ wp [label=<<B>Water pump</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">D5</FONT>>]; ap [label=<<B>Air pump</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">D6</FONT>>]; vp [label=<<B>Vacuum pump</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">D3</FONT>>];
+ led [label=<<B>3 W blue LED</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">D9, 20 s timer</FONT>>]; mm [label=<<B>Micromotor</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">D11 PWM</FONT>>];
+}
+subgraph cluster_ai { label=<<B>Imaging and AI</B>>; labeljust=l; fontcolor="#1F3A5F"; fontsize=11; style="rounded,filled"; fillcolor="#EEF2F7"; color="#C9D1DB"; penwidth=1.0; margin=12;
+
+ cam [label=<<B>Endoscope camera</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">5 mm, USB</FONT>>]; srv [label=<<B>AI service</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">YOLO11 caries detector</FONT>>];
+}
+
+ app->bt [dir=both]; bt->mega [dir=both]; pc->mega [dir=both, label=" Serial0"]; loc->mega; fl->mega; mega->lcd;
+ mega->wp; mega->ap; mega->vp; mega->led; mega->mm;
+ bus->wp [style=dashed, color="#B0B8C4"]; usb->mega [style=dashed, color="#B0B8C4", label=" 5 V"];
+ cam->pc [label=" USB"]; app->srv [dir=both, label=" HTTPS"]; pc->srv [style=dotted, dir=both, label=" browser"];
+ {rank=same; mega; bt}
+
+}

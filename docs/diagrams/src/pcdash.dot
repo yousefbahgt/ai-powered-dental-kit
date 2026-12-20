@@ -1,0 +1,24 @@
+digraph G { rankdir=LR;
+  graph [fontname="DejaVu Sans", fontsize=12, bgcolor="white", pad=0.25, nodesep=0.35, ranksep=0.45, newrank=true];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="white", color="#1F3A5F", penwidth=1.4, margin="0.16,0.08"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#6E7887", arrowsize=0.75, penwidth=1.2, fontcolor="#3A4656"];
+
+subgraph cluster_br { label=<<B>Browser (127.0.0.1:5000)</B>>; labeljust=l; fontcolor="#1F3A5F"; fontsize=11; style="rounded,filled"; fillcolor="#EEF2F7"; color="#C9D1DB"; penwidth=1.0; margin=12;
+
+ pg [label=<<B>Dashboard pages</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">Overview, tanks, pumps, hand tools,<BR/>camera, alarms, history, settings</FONT>>];
+}
+subgraph cluster_py { label=<<B>Python application (local server)</B>>; labeljust=l; fontcolor="#1F3A5F"; fontsize=11; style="rounded,filled"; fillcolor="#EEF2F7"; color="#C9D1DB"; penwidth=1.0; margin=12;
+
+ api [label=<<B>Web routes</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">commands and status</FONT>>]; ser [label=<<B>Serial worker</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">COM port, 9600 baud</FONT>>];
+ par [label=<<B>Telemetry parser</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">STAT line to fields</FONT>>]; ev [label=<<B>Event logger</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">warnings, connections</FONT>>];
+ cam [label=<<B>Camera module</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">USB endoscope by index</FONT>>];
+ db [label=<<B>SQLite database</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">telemetry samples, events</FONT>>, shape=cylinder];
+}
+
+ mega [label=<<B>Arduino Mega</B>>, shape=box, style="rounded,filled", fillcolor="#1F3A5F", fontcolor="white", color="#1F3A5F"]; endo [label=<<B>USB endoscope</B>>];
+ pg->api [dir=both, label=" HTTP"]; api->ser [label=" command"]; ser->mega [dir=both, label=" USB serial"];
+ ser->par; par->ev; par->db; ev->db; db->api [label=" history", constraint=false]; par->api [label=" live state", constraint=false];
+ endo->cam [label=" USB video"]; cam->api [label=" frames"];
+ {rank=same; ser; cam} {rank=same; mega; endo}
+
+}

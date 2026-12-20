@@ -1,0 +1,22 @@
+digraph G { rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=12, bgcolor="white", pad=0.25, nodesep=0.35, ranksep=0.45, newrank=true];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="white", color="#1F3A5F", penwidth=1.4, margin="0.16,0.08"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#6E7887", arrowsize=0.75, penwidth=1.2, fontcolor="#3A4656"];
+
+
+ st [label="Power on", shape=box, style="rounded,filled,bold", fillcolor="#2E5C8A", fontcolor="white", color="#2E5C8A"];
+ init [label=<<B>setup()</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">pins, pull-ups, outputs OFF,<BR/>Serial0 + Serial1 at 9600, LCD</FONT>>];
+ rd [label=<<B>Read Serial0 and Serial1</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">collect characters into buffers</FONT>>];
+ c1 [label="Line\ncomplete?", shape=diamond, style="filled", fillcolor="#F4F7FB", color="#2E5C8A", margin="0.05,0.03"];
+ pc [label=<<B>processCommand()</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">see command flowchart</FONT>>];
+ bt [label=<<B>readLocalButtons()</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">suction and LED toggles</FONT>>];
+ tm [label="LED on for\n20 s?", shape=diamond, style="filled", fillcolor="#F4F7FB", color="#2E5C8A", margin="0.05,0.03"];
+ off [label=<<B>LED OFF</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">send status</FONT>>];
+ up [label=<<B>updateOutputs()</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">apply interlocks, write pins</FONT>>];
+ lcd [label=<<B>Refresh LCD</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">every 500 ms</FONT>>];
+ tel [label="1 s since last\ntelemetry?", shape=diamond, style="filled", fillcolor="#F4F7FB", color="#2E5C8A", margin="0.05,0.03"];
+ snd [label=<<B>Send STAT line</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">on both ports</FONT>>];
+ st->init->rd->c1; c1->pc [label=" yes"]; c1->bt [label=" no"]; pc->bt; bt->tm; tm->off [label=" yes"]; tm->up [label=" no"]; off->up;
+ up->lcd->tel; tel->snd [label=" yes"]; tel->rd [label=" no", constraint=false]; snd->rd [constraint=false, label=" loop"];
+
+}

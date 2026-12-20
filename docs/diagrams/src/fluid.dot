@@ -1,0 +1,19 @@
+digraph G { rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=12, bgcolor="white", pad=0.25, nodesep=0.35, ranksep=0.45, newrank=true];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="white", color="#1F3A5F", penwidth=1.4, margin="0.16,0.08"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#6E7887", arrowsize=0.75, penwidth=1.2, fontcolor="#3A4656"];
+
+subgraph cluster_sup { label=<<B>Supply side (water and air)</B>>; labeljust=l; fontcolor="#1F3A5F"; fontsize=11; style="rounded,filled"; fillcolor="#EEF2F7"; color="#C9D1DB"; penwidth=1.0; margin=12;
+
+ ct [label=<<B>Clean-water tank</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">600 ml</FONT>>]; wf [label=<<B>Float switch D7</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">LOW = tank full</FONT>>, shape=diamond, style="filled", fillcolor="#F4F7FB", color="#2E5C8A", margin="0.05,0.03"];
+ wp [label=<<B>Water pump</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">12 V DC</FONT>>]; ap [label=<<B>Air pump</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">12 V DC, room air</FONT>>]; sy [label=<<B>Air / water outlet</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">towards the mouth</FONT>>];
+ ct->wp->sy; ap->sy; wf->wp [style=dashed, color="#2E5C8A", label=" enables"]; ct->wf [style=dotted, arrowhead=none];
+ {rank=same; ct; ap}
+}
+subgraph cluster_suc { label=<<B>Suction side</B>>; labeljust=l; fontcolor="#1F3A5F"; fontsize=11; style="rounded,filled"; fillcolor="#EEF2F7"; color="#C9D1DB"; penwidth=1.0; margin=12;
+
+ sp [label=<<B>Suction tip</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">in the mouth</FONT>>]; vp [label=<<B>Vacuum pump</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">12 V DC</FONT>>]; wt [label=<<B>Waste tank</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">600 ml</FONT>>]; xf [label=<<B>Float switch D10</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">LOW = tank full</FONT>>, shape=diamond, style="filled", fillcolor="#F4F7FB", color="#2E5C8A", margin="0.05,0.03"];
+ sp->vp->wt; wt->xf [style=dotted, arrowhead=none]; xf->vp [style=dashed, color="#B94755", label=" blocks when full", constraint=false];
+}
+ 
+}

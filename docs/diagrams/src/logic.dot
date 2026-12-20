@@ -1,0 +1,18 @@
+digraph G { rankdir=LR;
+  graph [fontname="DejaVu Sans", fontsize=12, bgcolor="white", pad=0.25, nodesep=0.35, ranksep=0.45, newrank=true];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="white", color="#1F3A5F", penwidth=1.4, margin="0.16,0.08"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#6E7887", arrowsize=0.75, penwidth=1.2, fontcolor="#3A4656"];
+
+
+ node [shape=box];
+ ped [label=<<B>Foot pedal</B>>]; rw [label=<<B>Remote water</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">W1 / B1</FONT>>]; ra [label=<<B>Remote air</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">A1 / B1</FONT>>]; rs [label=<<B>Suction request</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">S1 / button</FONT>>];
+ wf [label=<<B>Water tank full</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">float D7</FONT>>]; xf [label=<<B>Waste tank full</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">float D10</FONT>>];
+ or1 [label="OR", shape=circle, fillcolor="#F4F7FB", width=0.5, fixedsize=true]; or2 [label="OR", shape=circle, fillcolor="#F4F7FB", width=0.5, fixedsize=true];
+ and1 [label="AND", shape=circle, fillcolor="#F4F7FB", width=0.55, fixedsize=true]; and2 [label="AND", shape=circle, fillcolor="#F4F7FB", width=0.55, fixedsize=true];
+ not1 [label="NOT", shape=circle, fillcolor="#F4F7FB", width=0.55, fixedsize=true];
+ wp [label=<<B>Water pump</B>>, shape=box, style="rounded,filled", fillcolor="#1F3A5F", fontcolor="white", color="#1F3A5F"]; ap [label=<<B>Air pump</B>>, shape=box, style="rounded,filled", fillcolor="#1F3A5F", fontcolor="white", color="#1F3A5F"]; vp [label=<<B>Vacuum pump</B>>, shape=box, style="rounded,filled", fillcolor="#1F3A5F", fontcolor="white", color="#1F3A5F"];
+ ped->or1; rw->or1; or1->and1; wf->and1; and1->wp;
+ ped->or2; ra->or2; or2->ap;
+ rs->and2; xf->not1->and2; and2->vp;
+
+}

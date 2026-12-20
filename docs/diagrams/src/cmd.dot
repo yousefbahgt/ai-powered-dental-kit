@@ -1,0 +1,18 @@
+digraph G { rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=12, bgcolor="white", pad=0.25, nodesep=0.35, ranksep=0.45, newrank=true];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="white", color="#1F3A5F", penwidth=1.4, margin="0.16,0.08"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#6E7887", arrowsize=0.75, penwidth=1.2, fontcolor="#3A4656"];
+
+
+ in [label=<<B>Received line</B>>, shape=parallelogram, style="filled", fillcolor="#F4F7FB", color="#2E5C8A"];
+ norm [label=<<B>trim() and toUpperCase()</B>>];
+ d1 [label="Output\ncommand?", shape=diamond, style="filled", fillcolor="#F4F7FB", color="#2E5C8A", margin="0.05,0.03"];
+ set [label=<<B>Update request flags</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">W, A, B, S, L, D:n, OFF</FONT>>];
+ d2 [label="Q or H?", shape=diamond, style="filled", fillcolor="#F4F7FB", color="#2E5C8A", margin="0.05,0.03"];
+ q [label=<<B>Q: refresh outputs</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">H: no change</FONT>>];
+ ign [label=<<B>Unknown text</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">no change</FONT>>];
+ up [label=<<B>updateOutputs()</B>>];
+ rep [label=<<B>Reply STAT line</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">to the same port</FONT>>, shape=parallelogram, style="filled", fillcolor="#F4F7FB", color="#2E5C8A"];
+ in->norm->d1; d1->set [label=" yes"]; d1->d2 [label=" no"]; set->up->rep; d2->q [label=" yes"]; q->rep; d2->ign [label=" no"]; ign->up;
+
+}

@@ -1,0 +1,16 @@
+digraph G { rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=12, bgcolor="white", pad=0.25, nodesep=0.35, ranksep=0.45, newrank=true];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="white", color="#1F3A5F", penwidth=1.4, margin="0.16,0.08"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#6E7887", arrowsize=0.75, penwidth=1.2, fontcolor="#3A4656"];
+
+ st [label="Start", shape=box, style="rounded,filled,bold", fillcolor="#2E5C8A", fontcolor="white", color="#2E5C8A"]; st->ds;
+ ds [label=<<B>Caries dataset</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">6,313 intraoral images<BR/>with bounding boxes</FONT>>, shape=cylinder];
+ au [label=<<B>Audit and cleaning</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">file formats and labels</FONT>>];
+ sp [label=<<B>Split</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">train / validation / test</FONT>>];
+ tr [label=<<B>Train YOLO11</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">input 1024 px</FONT>>];
+ va [label=<<B>Validation</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">mAP50 about 0.87</FONT>>];
+ th [label=<<B>Choose thresholds</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">low / medium / high</FONT>>];
+ ex [label=<<B>Export model</B><BR/><FONT POINT-SIZE="9" COLOR="#D5DEEA">weights + thresholds</FONT>>, shape=box, style="rounded,filled", fillcolor="#1F3A5F", fontcolor="white", color="#1F3A5F"];
+ ds->au->sp->tr->va->th->ex;
+
+}

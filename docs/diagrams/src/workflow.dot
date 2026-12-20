@@ -1,0 +1,16 @@
+digraph G { rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=12, bgcolor="white", pad=0.25, nodesep=0.35, ranksep=0.45, newrank=true];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="white", color="#1F3A5F", penwidth=1.4, margin="0.16,0.08"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#6E7887", arrowsize=0.75, penwidth=1.2, fontcolor="#3A4656"];
+
+subgraph cluster_p { label=<<B>Preparation</B>>; labeljust=l; fontcolor="#1F3A5F"; fontsize=11; style="rounded,filled"; fillcolor="#EEF2F7"; color="#C9D1DB"; penwidth=1.0; margin=12;
+w1 [label=<<B>Power on</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">main switch, E-stop released</FONT>>]; w2 [label=<<B>Connect</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">app or dashboard</FONT>>]; w3 [label=<<B>Check tanks</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">clean water full, waste empty</FONT>>]; w1->w2->w3;
+}
+subgraph cluster_e { label=<<B>Examination</B>>; labeljust=l; fontcolor="#1F3A5F"; fontsize=11; style="rounded,filled"; fillcolor="#EEF2F7"; color="#C9D1DB"; penwidth=1.0; margin=12;
+w4 [label=<<B>Capture images</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">up to 5 standard views</FONT>>]; w5 [label=<<B>AI screening</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">upload to the service</FONT>>]; w6 [label=<<B>Review</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">boxes, levels, region chart</FONT>>]; w4->w5->w6;
+}
+subgraph cluster_d { label=<<B>Decision</B>>; labeljust=l; fontcolor="#1F3A5F"; fontsize=11; style="rounded,filled"; fillcolor="#EEF2F7"; color="#C9D1DB"; penwidth=1.0; margin=12;
+w7 [label=<<B>Clinical check</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">dentist confirms or rejects</FONT>>]; w8 [label=<<B>Plan</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">treat, refer or follow up</FONT>>]; w9 [label=<<B>Shut down</B><BR/><FONT POINT-SIZE="9" COLOR="#D5DEEA">ALL OFF, empty waste tank</FONT>>, shape=box, style="rounded,filled", fillcolor="#1F3A5F", fontcolor="white", color="#1F3A5F"]; w7->w8->w9;
+}
+w3->w4; w6->w7; {rank=same; w1; w4; w7}
+}

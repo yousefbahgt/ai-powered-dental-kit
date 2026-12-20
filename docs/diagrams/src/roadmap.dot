@@ -1,0 +1,19 @@
+digraph G { rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=12, bgcolor="white", pad=0.25, nodesep=0.35, ranksep=0.45, newrank=true];
+  node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="white", color="#1F3A5F", penwidth=1.4, margin="0.16,0.08"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#6E7887", arrowsize=0.75, penwidth=1.2, fontcolor="#3A4656"];
+
+subgraph cluster_h { label=<<B>Hardware</B>>; labeljust=l; fontcolor="#1F3A5F"; fontsize=11; style="rounded,filled"; fillcolor="#EEF2F7"; color="#C9D1DB"; penwidth=1.0; margin=12;
+h1 [label=<<B>New enclosure</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">lighter, organized layout</FONT>>]; h2 [label=<<B>Custom PCBs</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">drivers, power, sensors</FONT>>]; h3 [label=<<B>Battery power board</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">replaces the 12 V PSU</FONT>>]; h4 [label=<<B>Better sensing</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">level, flow, motor speed</FONT>>];
+}
+subgraph cluster_f { label=<<B>Firmware and apps</B>>; labeljust=l; fontcolor="#1F3A5F"; fontsize=11; style="rounded,filled"; fillcolor="#EEF2F7"; color="#C9D1DB"; penwidth=1.0; margin=12;
+f1 [label=<<B>Link-loss failsafe</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">heartbeat + auto OFF</FONT>>]; f2 [label=<<B>Patient sessions</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">records and reports</FONT>>]; f3 [label=<<B>Camera in the phone app</B>>];
+}
+subgraph cluster_a { label=<<B>AI</B>>; labeljust=l; fontcolor="#1F3A5F"; fontsize=11; style="rounded,filled"; fillcolor="#EEF2F7"; color="#C9D1DB"; penwidth=1.0; margin=12;
+a1 [label=<<B>Per-tooth FDI chart</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">tooth segmentation</FONT>>]; a2 [label=<<B>More models</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">gingivitis, calculus, plaque</FONT>>]; a3 [label=<<B>On-device inference</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">TFLite, offline</FONT>>]; a4 [label=<<B>Dental LLM assistant</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">reports and student Q&amp;A</FONT>>];
+}
+subgraph cluster_v { label=<<B>Validation</B>>; labeljust=l; fontcolor="#1F3A5F"; fontsize=11; style="rounded,filled"; fillcolor="#EEF2F7"; color="#C9D1DB"; penwidth=1.0; margin=12;
+v1 [label=<<B>Test-set and clinical evaluation</B><BR/><FONT POINT-SIZE="9" COLOR="#56606E">with supervising dentists</FONT>>];
+}
+h1->h2->h3->h4 [style=invis]; f1->f2->f3 [style=invis]; a1->a2->a3->a4 [style=invis];
+}
