@@ -7,6 +7,7 @@
 [![Tests](https://github.com/yousefbahgt/ai-powered-dental-kit/actions/workflows/tests.yml/badge.svg)](https://github.com/yousefbahgt/ai-powered-dental-kit/actions/workflows/tests.yml)
 [![Docs](https://github.com/yousefbahgt/ai-powered-dental-kit/actions/workflows/docs.yml/badge.svg)](https://yousefbahgt.github.io/ai-powered-dental-kit/)
 [![Firmware](https://github.com/yousefbahgt/ai-powered-dental-kit/actions/workflows/firmware.yml/badge.svg)](https://github.com/yousefbahgt/ai-powered-dental-kit/actions/workflows/firmware.yml)
+[![Android](https://github.com/yousefbahgt/ai-powered-dental-kit/actions/workflows/android.yml/badge.svg)](https://github.com/yousefbahgt/ai-powered-dental-kit/actions/workflows/android.yml)
 ![Arduino Mega](https://img.shields.io/badge/MCU-Arduino%20Mega%202560-00979D?logo=arduino&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Android-Kotlin%20%7C%20Compose-7F52FF?logo=kotlin&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
