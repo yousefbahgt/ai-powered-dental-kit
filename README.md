@@ -203,15 +203,7 @@ The chart splits the mouth into six regions and keeps the highest finding in eac
 - [ ] Dental LLM assistant for written reports and student questions
 - [ ] Test-set and supervised clinical evaluation
 
-## Team
-
-| Name | ID | Name | ID |
-| --- | --- | --- | --- |
-| Yousef Mohamed Abdelmonem Bahgt | 222229 | Ahmed Mahmoud Mohamed Ali | 222234 |
-| Kholoud Mohamed Mostafa | 222173 | Randa Hamdy Abdelmajed | 222122 |
-| Michael Ashraf Zaref | 222242 | Keven Emad Fathy | 222033 |
-| Amr Mohamed Farouk | 222190 | Andria Ayman Moris | 222006 |
-| Aliaa Omar Mohamed | 222125 | Basma Reda Mohamed | 222287 |
+## Supervision
 
 **Supervisor:** Dr. Osama Abdelmoneim · **Teaching assistant:** Eng. Asmaa Refaat
 
