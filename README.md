@@ -5,6 +5,7 @@
 **A portable dental unit with intraoral imaging and AI-based caries screening**
 
 [![Tests](https://github.com/yousefbahgt/ai-powered-dental-kit/actions/workflows/tests.yml/badge.svg)](https://github.com/yousefbahgt/ai-powered-dental-kit/actions/workflows/tests.yml)
+[![Docs](https://github.com/yousefbahgt/ai-powered-dental-kit/actions/workflows/docs.yml/badge.svg)](https://yousefbahgt.github.io/ai-powered-dental-kit/)
 [![Firmware](https://github.com/yousefbahgt/ai-powered-dental-kit/actions/workflows/firmware.yml/badge.svg)](https://github.com/yousefbahgt/ai-powered-dental-kit/actions/workflows/firmware.yml)
 ![Arduino Mega](https://img.shields.io/badge/MCU-Arduino%20Mega%202560-00979D?logo=arduino&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Android-Kotlin%20%7C%20Compose-7F52FF?logo=kotlin&logoColor=white)
@@ -17,7 +18,7 @@
 Medical Engineering project, Department of Electronics and Communications Engineering,<br>
 Obour High Institute of Engineering and Technology
 
-[Report (PDF)](docs/report/AI-Powered_Dental_Kit_Report.pdf) · [Hardware](docs/hardware.md) · [Protocol](docs/protocol.md) · [AI](ai/README.md)
+[Documentation site](https://yousefbahgt.github.io/ai-powered-dental-kit/) · [Report (PDF)](docs/report/AI-Powered_Dental_Kit_Report.pdf) · [Hardware](docs/hardware.md) · [Protocol](docs/protocol.md) · [AI](ai/README.md)
 
 </div>
 
@@ -176,6 +177,8 @@ The chart splits the mouth into six regions and keeps the highest finding in eac
 | `ai/` unit tests | 43 passed |
 | `dashboard/` unit and API tests | 33 passed |
 | `tools/` unit tests | 14 passed |
+| Android protocol unit tests | 5 passed |
+| Lint (`ruff check .`) | clean |
 
 ## Known limitations
 
@@ -219,6 +222,10 @@ The chart splits the mouth into six regions and keeps the highest finding in eac
 - Gradio: https://www.gradio.app/
 
 Datasets and model weights are not stored in this repository. Each dataset keeps its own license.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [changelog](CHANGELOG.md). Changes that touch the interlocks or output switching must be tested on the unit.
 
 ## License
 
